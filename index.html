@@ -41,7 +41,11 @@ for(let z=35;z>-210;z-=22)for(const x of [-13,13]){cylinder(.13,.18,4,mat(0x5462
 // trees and flower beds
 function tree(x,z,s=1){cylinder(.35*s,.48*s,2.8*s,mats.wood,x,1.4*s,z);sphere(1.8*s,mats.leaf,x,3*s,z);sphere(1.25*s,mat(0x69d39a),x+.8*s,3.1*s,z-.25*s);for(let i=0;i<5;i++){const fl=sphere(.13, [mats.pink,mats.gold,mats.blue][i%3],x+(Math.random()-.5)*2*s,.2,z+(Math.random()-.5)*2*s);fl.scale.y=1.5}}
 for(let i=0;i<65;i++){const x=(Math.random()-.5)*112,z=20-Math.random()*210;if(Math.abs(x)<24)continue;tree(x,z,.65+Math.random()*.55)}
-// Limites visibles : une vallée-jardin compacte, impossible à quitter\nconst boundaryMat=mat(0x397f72);\nfor(const x of [-39,39]){box(2,7,225,boundaryMat,x,3.5,-78);for(let z=25;z>-190;z-=9)tree(x,z,.95)}\nfor(const z of [30,-190]){box(80,7,2,boundaryMat,0,3.5,z);for(let x=-38;x<=38;x+=8)tree(x,z,.9)}\n// fountain in central plaza
+// Limites visibles : une vallée-jardin compacte, impossible à quitter
+const boundaryMat=mat(0x397f72);
+for(const x of [-39,39]){box(2,7,225,boundaryMat,x,3.5,-78);for(let z=25;z>-190;z-=9)tree(x,z,.95)}
+for(const z of [30,-190]){box(80,7,2,boundaryMat,0,3.5,z);for(let x=-38;x<=38;x+=8)tree(x,z,.9)}
+// fountain in central plaza
 cylinder(5,5,.65,mat(0xc5e9f4),0,.35,-18);cylinder(3.8,3.8,.35,mat(0x73c8e7,.25),0,.8,-18);cylinder(.55,.7,2.5,mats.white,0,1.7,-18);sphere(.8,mat(0x8ce4ff,.2),0,3,-18);
 // castle landmark far away
 for(let i=0;i<5;i++){const x=-10+i*5;box(4,15,4,mat(0xf2c5e4),x,7.5,-170);const roof=new THREE.Mesh(new THREE.ConeGeometry(3,6,8),mat(0x8b66c8));roof.position.set(x,18,-170);scene.add(roof)}box(25,9,7,mat(0xf4d5ec),0,4.5,-170);
@@ -103,7 +107,9 @@ for(const g of gems)if(g.visible){g.rotation.y+=dt*1.5;g.rotation.z+=dt*.7;if(he
 butterflies.forEach((b,i)=>{b.position.y+=Math.sin(clock.elapsedTime*2+i)*.003;b.rotation.y+=dt*.7;if(missionIndex===0&&missionStarted&&b.visible&&hero.position.distanceTo(b.position)<2.1){b.visible=false;collectTask();toast('Papillon retrouvé !')}});if(missionIndex===2&&missionStarted)crystals.forEach(c=>{if(c.visible&&hero.position.distanceTo(c.position)<2.3){c.visible=false;collectTask();toast('Cristal récupéré !')}});
 if(missionIndex===1&&missionStarted&&teddy.visible&&hero.position.distanceTo(teddy.position)<2.3)toast('Tu as trouvé le doudou ! Appuie sur PARLER.');
 if(missionIndex===3&&missionStarted&&hero.position.distanceTo(crown.position)<2.8)toast('L’étoile magique est juste là ! Appuie sur PARLER.');
-// Sécurité anti-sortie : même après un grand saut ou un balancement, le héros reste dans l'aire jouable.\nhero.position.x=THREE.MathUtils.clamp(hero.position.x,-34,34);hero.position.z=THREE.MathUtils.clamp(hero.position.z,-181,21);if(hero.position.y>12){hero.position.y=12;vy=Math.min(vy,0)}if(hero.position.y<0){hero.position.y=0;vy=0;onGround=true;stopWeb()}\ncamera.position.lerp(new THREE.Vector3(hero.position.x,hero.position.y+5.2,hero.position.z+10),1-Math.pow(.00008,dt));camera.lookAt(hero.position.x,hero.position.y+1.35,hero.position.z-3);
+// Sécurité anti-sortie : même après un grand saut ou un balancement, le héros reste dans l'aire jouable.
+hero.position.x=THREE.MathUtils.clamp(hero.position.x,-34,34);hero.position.z=THREE.MathUtils.clamp(hero.position.z,-181,21);if(hero.position.y>12){hero.position.y=12;vy=Math.min(vy,0)}if(hero.position.y<0){hero.position.y=0;vy=0;onGround=true;stopWeb()}
+camera.position.lerp(new THREE.Vector3(hero.position.x,hero.position.y+5.2,hero.position.z+10),1-Math.pow(.00008,dt));camera.lookAt(hero.position.x,hero.position.y+1.35,hero.position.z-3);
 renderer.render(scene,camera)}
 const clock=new THREE.Clock();animate();
 $('#play').onclick=()=>{$('#start').style.display='none';toast('Bienvenue à Lumiville ! Trouve les habitants avec un point lumineux.');};$('#resume').onclick=()=>$('#pause').style.display='none';$('#reset').onclick=()=>{localStorage.removeItem('lumiville-save');location.reload()};
