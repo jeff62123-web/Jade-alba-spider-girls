@@ -8,13 +8,13 @@
 <header><div><div class="brand">Jade & Alba</div><small>Le club des activités</small></div><div class="score">⭐ <b id="score">0</b></div></header>
 <section class="intro" id="intro"><h1>À quoi on joue aujourd'hui ?</h1><p>Choisis ton activité et réalise les gestes avec ton doigt !</p><div class="sisters"><img class="sister" src="assets/jade.webp" alt="Jade"><img class="sister" src="assets/alba.webp" alt="Alba"></div></section>
 <section class="grid" id="menu">
-<button class="tile" data-game="bake"><div class="pic">🧁</div><h2>Pâtisserie</h2><p>Mélange, verse, cuis et décore ton gâteau.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="hair"><div class="pic">💇‍♀️</div><h2>Coiffure</h2><p>Lave, frotte, brosse, sèche et accessoirise.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="dentist"><div class="pic">🦷</div><h2>Dentiste</h2><p>Brosse les dents en faisant glisser la brosse.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="dress"><div class="pic">👗</div><h2>Habillage</h2><p>Glisse les vêtements sur Jade ou Alba.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="makeup"><div class="pic">💄</div><h2>Maquillage</h2><p>Applique le blush et le gloss avec le doigt.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="vet"><div class="pic">🐰</div><h2>Vétérinaire</h2><p>Lave, brosse et soigne un petit lapin.</p><span class="tag">JOUER →</span></button>
-<button class="tile" data-game="room"><div class="pic">🛋️</div><h2>Décoration</h2><p>Déplace les meubles pour décorer la chambre.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="bake" onclick="openGame('bake')"><div class="pic">🧁</div><h2>Pâtisserie</h2><p>Mélange, verse, cuis et décore ton gâteau.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="hair" onclick="openGame('hair')"><div class="pic">💇‍♀️</div><h2>Coiffure</h2><p>Lave, frotte, brosse, sèche et accessoirise.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="dentist" onclick="openGame('dentist')"><div class="pic">🦷</div><h2>Dentiste</h2><p>Brosse les dents en faisant glisser la brosse.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="dress" onclick="openGame('dress')"><div class="pic">👗</div><h2>Habillage</h2><p>Glisse les vêtements sur Jade ou Alba.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="makeup" onclick="openGame('makeup')"><div class="pic">💄</div><h2>Maquillage</h2><p>Applique le blush et le gloss avec le doigt.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="vet" onclick="openGame('vet')"><div class="pic">🐰</div><h2>Vétérinaire</h2><p>Lave, brosse et soigne un petit lapin.</p><span class="tag">JOUER →</span></button>
+<button type="button" class="tile" data-game="room" onclick="openGame('room')"><div class="pic">🛋️</div><h2>Décoration</h2><p>Déplace les meubles pour décorer la chambre.</p><span class="tag">JOUER →</span></button>
 </section>
 <section id="play"><div class="bar"><button class="back" id="back">← Activités</button><h2 id="title"></h2><button class="soft" id="switch">Jade / Alba</button></div><div class="scene" id="scene"></div><div class="message" id="message">À toi de jouer !</div><div class="items" id="items"></div></section>
 </main>
@@ -43,7 +43,6 @@ function roomDrop(id,target){if(target==='room'){const el=$('#roomview');el.text
 function dressDrop(id,target){if(target==='outfit'){const el=document.querySelector('.stage');el.insertAdjacentHTML('beforeend','<span style="font-size:32px">'+({dress:'👗',shoes:'👢',hat:'🎩',bag:'👜',bow:'🎀'}[id]||'✨')+'</span>');gesture++;say('Bien choisi !');if(gesture>=3){step=2;render()}}}
 function vetDrop(id,target){if(target==='paw'){step=3;render()}}
 function rub(selector,needed,cb){const el=$(selector);let last=null;el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};el.onpointermove=e=>{if(last&&e.buttons){if(Math.hypot(e.clientX-last[0],e.clientY-last[1])>8){gesture++;last=[e.clientX,e.clientY];const bar=$('.meter i');if(bar)bar.style.width=Math.min(100,gesture/needed*100)+'%';if(gesture>=needed)cb()}}}}
-document.addEventListener('click',e=>{const tile=e.target.closest('.tile[data-game]');if(tile){e.preventDefault();openGame(tile.dataset.game);return}if(e.target.closest('#back')){e.preventDefault();home()}},true);
 window.openGame=openGame;window.home=home;
-$('#back').onclick=home;$('#switch').onclick=()=>{actor=actor==='jade'?'alba':'jade';say(actor==='jade'?'Jade est prête !':'Alba est prête !');if(game==='bake')return;render()};
+$('#back').addEventListener('click',e=>{e.preventDefault();home()});$('#switch').onclick=()=>{actor=actor==='jade'?'alba':'jade';say(actor==='jade'?'Jade est prête !':'Alba est prête !');if(game==='bake')return;render()};
 </script></body></html>
