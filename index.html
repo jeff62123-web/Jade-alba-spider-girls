@@ -25,7 +25,45 @@ for(let i=0;i<34;i++){const a=i*2.399,r=8+(i%5)*3.2,x=Math.cos(a)*r,z=Math.sin(a
 for(let i=0;i<75;i++){const a=Math.random()*Math.PI*2,r=4+Math.random()*22,x=Math.cos(a)*r,z=Math.sin(a)*r;const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.04,.07,.55,8),M(0x36996d));stem.position.y=.27;g.add(stem);ball(g,0,.62,0,.13,.12,.13,gold);for(let j=0;j<5;j++){const an=j*Math.PI*2/5;ball(g,Math.cos(an)*.23,.62,Math.sin(an)*.23,.19,.09,.13,j%2?pink:lav)}}
 const path=new THREE.Mesh(new THREE.RingGeometry(7,9,64),M(0xf4dfc5));path.rotation.x=-Math.PI/2;path.position.y=-.05;scene.add(path);
 for(let i=0;i<7;i++){const c=ball(scene,-24+i*8,-3,-23,4,2,3,M(0xf8ffff));c.material.transparent=true;c.material.opacity=.8}
-function hero(alba){const g=new THREE.Group(),suit=M(alba?0x8855c9:0xc34269),skin=M(0xffd4bd),hair=M(alba?0xf5c65d:0x50342e),accent=M(alba?0xffd4f0:0xffdc78),boot=M(0x35476b);ball(g,0,1.25,0,.46,.65,.34,suit);ball(g,0,2.25,0,.4,.43,.37,skin);ball(g,0,2.48,-.1,.44,.34,.4,hair);if(alba){ball(g,.35,1.9,-.08,.2,.65,.2,hair);ball(g,.35,1.35,-.08,.18,.3,.18,hair)}else ball(g,0,2.75,-.1,.24,.22,.23,hair);ball(g,0,2.25,.35,.33,.11,.07,accent);ball(g,-.13,2.28,.42,.06,.06,.03,M(0x263650));ball(g,.13,2.28,.42,.06,.06,.03,M(0x263650));const arms=[],legs=[];for(const side of [-1,1]){const a=new THREE.Group();a.position.set(side*.5,1.65,0);g.add(a);ball(a,0,-.3,0,.17,.42,.18,suit);arms.push(a);const l=new THREE.Group();l.position.set(side*.22,.72,0);g.add(l);ball(l,0,-.27,0,.2,.4,.21,boot);ball(l,0,-.5,.1,.22,.14,.28,accent);legs.push(l)}g.userData={arms,legs};return g}
+function hero(alba){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=768;const c=canvas.getContext('2d');
+ const grad=(x,y,r,stops)=>{const g=c.createRadialGradient(x-r*.25,y-r*.35,r*.05,x,y,r);stops.forEach(([p,col])=>g.addColorStop(p,col));return g};
+ const skin=grad(256,240,155,[[0,'#ffe2cb'],[.72,'#f5bda2'],[1,'#d98d79']]);
+ const hair=alba? '#f5cb65':'#75402c',hairLight=alba?'#ffe49a':'#b96b43',dress=alba?'#ffc943':'#fff4df';
+ // legs and boots
+ c.lineCap='round';c.lineJoin='round';
+ if(alba){c.fillStyle='#b9a0d8';c.beginPath();c.roundRect(185,545,65,112,25);c.roundRect(265,545,65,112,25);c.fill()}
+ else {c.fillStyle='#77804e';c.beginPath();c.roundRect(185,540,65,118,25);c.roundRect(265,540,65,118,25);c.fill()}
+ c.fillStyle='#a66a45';c.beginPath();c.roundRect(171,632,90,94,28);c.roundRect(254,632,90,94,28);c.fill();
+ c.fillStyle='#d5a071';c.beginPath();c.ellipse(215,672,34,8,0,0,Math.PI*2);c.ellipse(298,672,34,8,0,0,Math.PI*2);c.fill();
+ // hair behind shoulders
+ c.fillStyle=hair;c.beginPath();if(!alba){c.moveTo(130,190);c.bezierCurveTo(85,300,88,465,145,555);c.bezierCurveTo(165,600,208,560,202,505);c.lineTo(320,505);c.bezierCurveTo(335,575,385,588,406,520);c.bezierCurveTo(450,395,428,220,380,155);c.closePath()}else{c.moveTo(145,170);c.bezierCurveTo(85,300,130,450,180,505);c.lineTo(350,505);c.bezierCurveTo(410,440,440,290,380,160);c.closePath()}c.fill();
+ // dress silhouette
+ c.fillStyle=dress;c.beginPath();c.moveTo(190,340);c.quadraticCurveTo(256,370,322,340);c.lineTo(390,565);c.quadraticCurveTo(256,625,122,565);c.closePath();c.fill();
+ c.strokeStyle=alba?'#e7a82b':'#dfbda0';c.lineWidth=7;c.stroke();
+ // floral pattern on brunette / ruffles on blonde
+ if(!alba){for(let y=395;y<555;y+=42)for(let x=155+(y%2)*12;x<360;x+=45){c.fillStyle=['#e78a91','#e5b05c','#9bbf88'][Math.floor(x/45+y/42)%3];c.beginPath();for(let k=0;k<5;k++){const a=k*Math.PI*2/5;c.ellipse(x+Math.cos(a)*9,y+Math.sin(a)*9,6,10,a,0,Math.PI*2)}c.fill();c.fillStyle='#d8a34b';c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fill()}}
+ else {c.strokeStyle='#ffe99a';c.lineWidth=12;for(let y of [435,520]){c.beginPath();c.moveTo(140,y);c.quadraticCurveTo(256,y+30,372,y);c.stroke()}}
+ // shoulders and arms
+ c.fillStyle=skin;c.beginPath();c.ellipse(166,380,35,100,-.2,0,Math.PI*2);c.ellipse(346,380,35,100,.2,0,Math.PI*2);c.fill();
+ // collar and buttons
+ c.fillStyle=alba?'#fff0ae':'#fffaf0';c.beginPath();c.moveTo(195,340);c.quadraticCurveTo(256,400,317,340);c.lineTo(300,375);c.quadraticCurveTo(256,405,212,375);c.closePath();c.fill();
+ c.fillStyle='#9a654b';for(let y of [407,447,487]){c.beginPath();c.arc(256,y,6,0,Math.PI*2);c.fill()}
+ // face and ears
+ c.fillStyle=skin;c.beginPath();c.ellipse(256,230,124,145,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(133,250,20,34,0,0,Math.PI*2);c.ellipse(379,250,20,34,0,0,Math.PI*2);c.fill();
+ // hair cap and sweeping fringe
+ c.fillStyle=hair;c.beginPath();c.moveTo(130,235);c.bezierCurveTo(105,65,175,38,260,48);c.bezierCurveTo(390,35,425,120,382,260);c.bezierCurveTo(355,175,320,140,270,132);c.bezierCurveTo(220,190,170,170,130,235);c.fill();
+ c.strokeStyle=hairLight;c.lineWidth=9;c.lineCap='round';for(let i=0;i<8;i++){c.beginPath();c.moveTo(145+i*29,115);c.quadraticCurveTo(215+i*10,35,300+i*8,105);c.stroke()}
+ if(alba){c.fillStyle=hair;c.beginPath();c.ellipse(375,340,65,90,.5,0,Math.PI*2);c.fill();c.strokeStyle=hairLight;c.lineWidth=8;c.beginPath();c.moveTo(350,285);c.quadraticCurveTo(430,340,390,410);c.stroke()}else{c.strokeStyle=hairLight;c.lineWidth=11;c.beginPath();c.moveTo(150,185);c.quadraticCurveTo(95,370,185,450);c.moveTo(355,170);c.quadraticCurveTo(430,340,350,455);c.stroke()}
+ // eyebrows, big expressive eyes
+ for(const x of [205,307]){c.strokeStyle=alba?'#b68b49':'#75452f';c.lineWidth=10;c.beginPath();c.quadraticCurveTo(x,154,x+30,165);c.stroke();c.fillStyle='#fff';c.beginPath();c.ellipse(x+12,211,31,40,0,0,Math.PI*2);c.fill();c.fillStyle='#75452f';c.beginPath();c.ellipse(x+15,214,19,28,0,0,Math.PI*2);c.fill();c.fillStyle='#201b1a';c.beginPath();c.arc(x+17,217,11,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+9,202,8,0,Math.PI*2);c.fill();c.strokeStyle='#4b3028';c.lineWidth=5;c.beginPath();c.moveTo(x-15,183);c.lineTo(x-25,172);c.stroke()}
+ // nose, blush, smile, freckles
+ c.fillStyle='#e99c88';c.beginPath();c.ellipse(256,264,13,9,0,0,Math.PI*2);c.fill();c.fillStyle='#ef9b98';c.globalAlpha=.35;c.beginPath();c.ellipse(177,273,27,14,0,0,Math.PI*2);c.ellipse(335,273,27,14,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ c.strokeStyle='#9d4549';c.lineWidth=8;c.beginPath();c.moveTo(224,295);c.quadraticCurveTo(256,330,289,295);c.stroke();c.fillStyle='#fff';c.beginPath();c.ellipse(256,302,20,7,0,0,Math.PI);c.fill();
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ const material=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false});
+ const sprite=new THREE.Mesh(new THREE.PlaneGeometry(3.35,5.05),material);sprite.position.y=2.52;sprite.renderOrder=3;const group=new THREE.Group();group.add(sprite);group.userData={sprite,tex,alba};return group;
+}
 const heroes=[hero(false),hero(true)];heroes.forEach(h=>scene.add(h));let active=0,player=heroes[0];player.position.set(0,0,0);heroes[1].visible=false;
 const candyColors=[M(0xff78a9,.22),M(0x72d9f0,.22),M(0xffd66e,.22),M(0xb99aff,.22),M(0x9be2ad,.22)],candies=[];
 for(let i=0;i<15;i++){const g=new THREE.Group(),m=candyColors[i%5];ball(g,0,.28,0,.34,.32,.2,m);ball(g,-.1,.37,.15,.07,.07,.04,M(0xffffff));const stick=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.45,10),M(0xfff5dc));stick.position.y=-.08;g.add(stick);const a=i*2.4,r=5+(i%4)*4;g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);g.userData.phase=Math.random()*6;scene.add(g);candies.push(g)}
@@ -35,7 +73,7 @@ function switchHero(){heroes[active].visible=false;active=1-active;player=heroes
 let moveTouch=0;function bindMove(id,v){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();moveTouch=v;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(moveTouch===v)moveTouch=0}))}bindMove('#left',-1);bindMove('#right',1);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('show'),1300)}
 function updateCount(){ $('#count').textContent=collected;$('#progress').textContent=collected===15?'Tous les bonbons sont retrouvés !':'Encore '+(15-collected)+' bonbons à attraper.'}
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035),time=clock.elapsedTime;const move=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+moveTouch;const dir=Math.max(-1,Math.min(1,move));player.position.x+=dir*7*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-25,25);vy-=19*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true}if(player.position.y>5){player.position.y=5;vy=0}if(dir){player.rotation.y=dir>0?Math.PI/2:-Math.PI/2;run+=dt*11}else run*=.85;player.userData.legs.forEach((l,i)=>l.rotation.x=dir?Math.sin(run+i*Math.PI)*.65:0);player.userData.arms.forEach((a,i)=>a.rotation.x=dir?Math.sin(run+i*Math.PI)*.5:0);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.035),time=clock.elapsedTime;const move=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+moveTouch;const dir=Math.max(-1,Math.min(1,move));player.position.x+=dir*7*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-25,25);vy-=19*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true}if(player.position.y>5){player.position.y=5;vy=0}if(dir){player.rotation.y=dir>0?Math.PI/2:-Math.PI/2;run+=dt*11}else run*=.85;player.userData.sprite.position.y=2.52+(dir?Math.abs(Math.sin(run))*.09:Math.sin(time*1.6)*.025);player.userData.sprite.rotation.z=dir?Math.sin(run)*.025:0;
 candies.forEach((c,i)=>{if(!c.visible)return;c.rotation.y+=dt*1.6;c.position.y=.22+Math.sin(time*2.5+c.userData.phase)*.12;if(Math.abs(player.position.x-c.position.x)<1.1&&Math.abs(player.position.z-c.position.z)<1.5&&player.position.y<1.6){c.visible=false;collected++;updateCount();toast(['Bonbon attrapé !','Une sucette !','Miam !'][i%3]);if(collected===15){$('#win').style.display='grid'}}});
 camera.position.x=player.position.x*.5;camera.lookAt(player.position.x*.5,0,0);renderer.render(scene,camera)}
 animate();updateCount();$('#play').onclick=()=>$('#start').style.display='none';$('#again').onclick=()=>location.reload();
